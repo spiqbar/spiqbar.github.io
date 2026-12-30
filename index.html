@@ -59,11 +59,20 @@
   .menu-open .menu-btn .bars span:first-child{ transform:translateY(5.5px) rotate(45deg); }
   .menu-open .menu-btn .bars span:last-child{ transform:translateY(-5.5px) rotate(-45deg); }
 
+  .topnav{ display:none; gap:26px; font-size:.88rem; font-weight:500; }
+  .topnav a:hover{ text-decoration:underline; text-underline-offset:5px; }
+  body:not(.menu-open) .topbar.scrolled{ mix-blend-mode:normal; background:var(--paper); color:var(--ink); padding-top:16px; padding-bottom:16px; border-bottom:1px solid rgba(27,20,13,0.15); }
+  a:focus-visible, button:focus-visible, summary:focus-visible{ outline:2px solid currentColor; outline-offset:4px; }
+  @media (min-width: 961px){
+    .topnav{ display:flex; }
+    body .menu-btn, body .overlay-menu{ display:none; }
+  }
+
   /* FULLSCREEN MENU */
   .overlay-menu{
     position:fixed; inset:0; z-index:150; background:var(--ink); color:var(--cream);
     display:flex; flex-direction:column; justify-content:center; padding:0 clamp(24px,7vw,100px);
-    clip-path:circle(2% at 100% 0%); transition:clip-path .6s cubic-bezier(.7,0,.2,1);
+    clip-path:circle(0 at 100% 0%); transition:clip-path .6s cubic-bezier(.7,0,.2,1);
     pointer-events:none;
   }
   .menu-open .overlay-menu{ clip-path:circle(150% at 100% 0%); pointer-events:auto; }
@@ -111,7 +120,8 @@
   .hero-portrait img{ width:100%; height:100%; object-fit:cover; display:block; position:relative; z-index:1; }
   .hero-portrait .init{ font-family:'Fraunces',serif; font-size:3.2rem; color:rgba(250,245,234,0.5); }
   .hero-meta{ font-family:'IBM Plex Mono',monospace; font-size:.78rem; margin-top:26px; display:flex; flex-direction:column; gap:10px; }
-  .hero-meta div{ display:flex; justify-content:space-between; border-bottom:1px solid rgba(250,245,234,0.25); padding-bottom:8px; }
+  .hero-meta div{ display:flex; justify-content:space-between; gap:18px; border-bottom:1px solid rgba(250,245,234,0.25); padding-bottom:8px; }
+  .hero-meta div span:last-child{ text-align:right; }
   .hero-cta{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
   .btn{
     display:inline-flex; align-items:center; gap:10px; padding:15px 28px;
@@ -154,13 +164,25 @@
   }
   .bento-card:hover{ background:var(--rust); color:var(--cream); transform:translateY(-4px); }
   .bento-card:hover .proj-cat, .bento-card:hover .proj-metric{ color:var(--cream); }
-  .b1,.b2,.b3,.b4,.b5,.b6{ grid-column:span 2; grid-row:span 1; }
+  .bento-card{ grid-column:span 2; }
   .proj-metric{ margin-top:auto; }
   .proj-cat{ font-family:'IBM Plex Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:var(--rust-deep); font-weight:600; margin-bottom:10px; transition:color .3s ease; }
   .proj-title{ font-family:'Fraunces',serif; font-size:1.25rem; margin-bottom:8px; }
   .b1 .proj-title{ font-size:1.6rem; }
   .proj-desc{ font-size:.86rem; opacity:.85; margin-bottom:10px; }
   .proj-metric{ font-family:'IBM Plex Mono',monospace; font-size:.76rem; color:var(--rust-deep); font-weight:600; transition:color .3s ease; }
+
+  .bento:has(details[open]){ align-items:start; }
+  .proj-more{ margin-top:16px; border-top:1px solid currentColor; padding-top:12px; font-size:.86rem; }
+  .proj-more summary{ cursor:pointer; font-weight:600; }
+  .proj-more dl{ margin:12px 0 0; }
+  .proj-more dt{ font-weight:600; }
+  .proj-more dd{ margin:0 0 10px; opacity:.85; }
+  .also{ margin-top:44px; }
+  .also h3{ font-size:1.25rem; font-weight:600; margin-bottom:12px; }
+  .also ul{ list-style:none; margin:0; padding:0; }
+  .also li{ display:grid; grid-template-columns:1fr 1.6fr; gap:6px 24px; padding:14px 0; border-top:1px solid rgba(27,20,13,0.15); font-size:.92rem; }
+  .also li span{ color:var(--ink-soft); }
 
   /* SKILLS — rust band, big column list */
   .skill-cols{ display:grid; grid-template-columns:repeat(4,1fr); gap:40px; }
@@ -200,7 +222,7 @@
     .exp-row{ grid-template-columns:1fr; gap:8px; }
     .exp-date{ text-align:left; }
     .bento{ grid-template-columns:repeat(2,1fr); grid-auto-rows:auto; }
-    .b1,.b2,.b3,.b4,.b5,.b6{ grid-column:span 2; grid-row:span 1; }
+    .also li{ grid-template-columns:1fr; }
     .bento-card{ min-width:0; }
     .proj-title,.b1 .proj-title{ font-size:1.25rem; overflow-wrap:anywhere; }
     .skill-cols{ grid-template-columns:1fr 1fr; gap:26px; }
@@ -216,6 +238,15 @@
 
 <div class="topbar" id="topbar">
   <a href="#home" class="wordmark">Susanna Piquer</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <a href="Susanna_Piquer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+  </nav>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlayMenu"><span>Menu</span><span class="bars"><span></span><span></span></span></button>
 </div>
 
@@ -253,7 +284,8 @@
         <img src="profile.jpg" alt="Susanna Piquer Barrachina" id="heroPhoto">
       </div>
       <div class="hero-meta">
-        <div><span>Status</span><span>Open — Remote / US, from mid-2027</span></div>
+        <div><span>Status</span><span>Open — Remote / Europe, from July 2027</span></div>
+        <div><span>Work rights</span><span>EU citizen</span></div>
         <div><span>Base</span><span>Champaign-Urbana, IL</span></div>
         <div><span>Origin</span><span>Valencia, Spain</span></div>
       </div>
@@ -343,6 +375,14 @@
           <div class="proj-title">AnDiMultiTask<wbr>ChangepointNet</div>
           <p class="proj-desc">Located market regime shifts in financial time series to within 16.85 days with a Conv1D-BiLSTM network and a Bayesian uncertainty layer. Deployed as an interactive dashboard.</p>
           <div class="proj-metric">RMSE 16.85d · 252-day window</div>
+          <details class="proj-more">
+            <summary>How it works</summary>
+            <dl>
+              <dt>Problem</dt><dd>Spot when a market's underlying behavior changes, using only its price series.</dd>
+              <dt>Approach</dt><dd>Conv1D layers feed a bidirectional LSTM trained on two tasks at once: how erratically prices move and which regime they are in.</dd>
+              <dt>Uncertainty</dt><dd>A Bayesian layer reports how confident the model is in each prediction.</dd>
+            </dl>
+          </details>
         </div>
 
         <div class="bento-card b2">
@@ -350,20 +390,14 @@
           <div class="proj-title">CAS-Net — Multimodal Sexism Detection</div>
           <p class="proj-desc">Reached 0.7102 F1-Macro in the EXIST 2026 shared task by fusing text (XLM-RoBERTa), image (CLIP) and physiological signals. A gated fusion layer improved F1-Macro by up to 15%, and a retrieval module keeps predictions traceable.</p>
           <div class="proj-metric">F1-Macro 0.7102 · Official Test Set</div>
-        </div>
-
-        <div class="bento-card b3">
-          <div class="proj-cat">Data Visualization</div>
-          <div class="proj-title">Air Quality UPV 2020–24</div>
-          <p class="proj-desc">Four linked Tableau views tracking pollution patterns using data from AEMET, Spain's national weather agency, plus dashboards built in R with Plotly and ggplot.</p>
-          <div class="proj-metric">Tableau · AEMET API · R (Plotly, ggplot)</div>
-        </div>
-
-        <div class="bento-card b4">
-          <div class="proj-cat">Full-Stack &amp; Web Scraping</div>
-          <div class="proj-title">Dynamic Price Tracking App</div>
-          <p class="proj-desc">Scrapes and compares live retailer pricing (Selenium, BeautifulSoup) through a Flask backend and a Chart.js dashboard.</p>
-          <div class="proj-metric">Flask · Selenium</div>
+          <details class="proj-more">
+            <summary>How it works</summary>
+            <dl>
+              <dt>Problem</dt><dd>Detect sexism in social media posts, where text, image and context each tell part of the story.</dd>
+              <dt>Approach</dt><dd>XLM-RoBERTa reads the text and CLIP the image. A gated fusion layer weighs them against physiological signals.</dd>
+              <dt>Validation</dt><dd>Benchmarked for performance and stability with 3-fold cross-validation.</dd>
+            </dl>
+          </details>
         </div>
 
         <div class="bento-card b5">
@@ -380,6 +414,13 @@
           <div class="proj-metric">Oracle SQL · Cassandra · Neo4j</div>
         </div>
 
+      </div>
+      <div class="also reveal">
+        <h3>Also built</h3>
+        <ul>
+          <li><b>Air Quality UPV 2020–24</b><span>Linked Tableau views and R dashboards on AEMET data</span></li>
+          <li><b>Dynamic Price Tracking App</b><span>Retail price scraper with a Flask backend and a Chart.js dashboard</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -449,6 +490,12 @@
   document.querySelectorAll('[data-close]').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  const topbar = document.getElementById('topbar');
+  const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  window.matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
